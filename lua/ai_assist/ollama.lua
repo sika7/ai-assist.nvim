@@ -27,6 +27,7 @@ function M.generate(message, callback)
   }, 60000, function(err, res)
 
     if err then
+      vim.notify("Ollamaエラー: " .. err, vim.log.levels.ERROR)
       callback(err, nil)
       return
     end
