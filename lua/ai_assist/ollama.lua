@@ -18,7 +18,7 @@ local function extract_content(decoded)
   return nil
 end
 
-function M.ask(message, callback)
+function M.generate(message, callback)
   http.post_json("http://localhost:11434/api/generate", {
     model = "gemma2:9b",
     stream = false,

@@ -15,7 +15,7 @@ function M.run()
       return
     end
 
-    ollama.ask(query, function(err, text)
+    ollama.generate(query, function(err, text)
       if err then
         -- ui.show_text(err, "Ollama Error")
         vim.notify("Ollamaエラー: " .. err, vim.log.levels.ERROR)
