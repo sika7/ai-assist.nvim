@@ -24,13 +24,7 @@ function M.generate(message, callback)
     stream = false,
     -- keep_alive = "30m",
     prompt = message,
-  }, 60000, function(err, res)
-
-    if err then
-      vim.notify("Ollamaエラー: " .. err, vim.log.levels.ERROR)
-      callback(err, nil)
-      return
-    end
+  }, 60000, function(res)
     local ok, decoded = pcall(vim.json.decode, res.body)
     if not ok or type(decoded) ~= "table" then
       callback("JSON解釈に失敗しました", nil)

@@ -27,13 +27,13 @@ function M.post_json(url, payload, timeout, callback, err_call)
           err_call("レスポンスが空です")
           return
         end
-        callback(nil, { status = res.status, body = res.body or "" })
 
         if res.status < 200 or res.status >= 300 then
           err_call(string.format("HTTP %d: %s", res.status, res.body))
           return
         end
 
+        callback({ status = res.status, body = res.body or "" })
       end)
     end,
   })
