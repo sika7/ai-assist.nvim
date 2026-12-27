@@ -24,4 +24,19 @@ function M.run()
   end)
 end
 
+function M.question()
+  ui.prompt_text({ prompt = "質問" }, function(query)
+    ollama.generate(query, function(err, text)
+      if err then
+        vim.notify("Ollamaエラー: " .. err, vim.log.levels.ERROR)
+        return
+      end
+
+      ui.show_text(text, "質問の回答")
+    end)
+
+  end)
+end
+
+
 return M
