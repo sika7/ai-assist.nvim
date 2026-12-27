@@ -12,3 +12,6 @@ end, { desc = "Run ai_assist with snacks.nvim UI" })
 vim.api.nvim_create_user_command("AiQuestion", function()
   Ai.question()
 end, { desc = "AIに単発で質問する" })
+
+Ai.setup({})
+

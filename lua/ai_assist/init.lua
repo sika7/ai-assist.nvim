@@ -1,5 +1,6 @@
 local ollama = require("ai_assist.ollama")
 local ui = require("ai_assist.ui")
+local helper = require("ai_assist.ai_helper")
 
 local M = {}
 
@@ -7,6 +8,7 @@ M.config = {}
 
 function M.setup(opts)
   M.config = vim.tbl_deep_extend("force", M.config, opts or {})
+  helper.setup({})
 end
 
 function M.run()
@@ -27,5 +29,6 @@ function M.question()
   end)
 end
 
+-- testと表示する
 
 return M
