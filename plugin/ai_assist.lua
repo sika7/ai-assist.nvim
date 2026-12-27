@@ -15,7 +15,7 @@ end, { desc = "AIに単発で質問する" })
 
 vim.api.nvim_create_user_command("AiTranslateFnName", function()
   Ai.translate_fn_name()
-end, { desc = "AIに単発で質問する" })
+end, { desc = "日本語を英語に翻訳する" })
 
 
 Ai.setup({})
