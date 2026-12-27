@@ -130,6 +130,7 @@ function M.generate_fn()
 end
 
 function M.setup()
+  ollama.init()
 end
 
 return M

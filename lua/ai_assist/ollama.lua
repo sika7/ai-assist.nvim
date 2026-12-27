@@ -22,11 +22,11 @@ local function error_notify(err)
   vim.notify("Ollamaエラー: " .. err, vim.log.levels.ERROR)
 end
 
-function M.generate(message, callback)
+local function api_request(message, callback)
   http.post_json("http://localhost:11434/api/generate", {
     model = "gemma2:9b",
     stream = false,
-    -- keep_alive = "30m",
+    keep_alive = "10m",
     prompt = message,
   }, 60000, function(res)
     local ok, decoded = pcall(vim.json.decode, res.body)
@@ -51,6 +51,15 @@ function M.generate(message, callback)
   function (err)
     error_notify(err)
   end)
+end
+
+function M.init()
+  -- からのリクエストを投げアイドル状態にする
+  api_request("こんにちは!", function () end)
+end
+
+function M.generate(message, callback)
+  api_request(message, callback)
 end
 
 return M
