@@ -18,6 +18,10 @@ local function extract_content(decoded)
   return nil
 end
 
+local function error_notify(err)
+  vim.notify("Ollamaエラー: " .. err, vim.log.levels.ERROR)
+end
+
 function M.generate(message, callback)
   http.post_json("http://localhost:11434/api/generate", {
     model = "gemma2:9b",
@@ -27,24 +31,25 @@ function M.generate(message, callback)
   }, 60000, function(res)
     local ok, decoded = pcall(vim.json.decode, res.body)
     if not ok or type(decoded) ~= "table" then
-      callback("JSON解釈に失敗しました", nil)
+      error_notify("JSON解釈に失敗しました")
       return
     end
 
     if decoded.error then
-      callback("Ollama error: " .. tostring(decoded.error), nil)
+      error_notify("Ollama error: " .. tostring(decoded.error))
       return
     end
 
     local content = extract_content(decoded)
     if not content then
-      callback("本文が取得できませんでした: " .. vim.inspect(decoded), nil)
+      error_notify("本文が取得できませんでした: " .. vim.inspect(decoded))
       return
     end
 
-    callback(nil, content)
+    callback(content)
   end,
   function (err)
+    error_notify(err)
   end)
 end
 

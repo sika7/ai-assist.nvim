@@ -11,8 +11,7 @@ end
 
 function M.run()
   ui.prompt_text({ prompt = "テスト" }, function(query)
-    ollama.generate(query, function(err, text)
-
+    ollama.generate(query, function(text)
       ui.show_text(text, "gemma2:9b")
     end)
 
@@ -21,8 +20,7 @@ end
 
 function M.question()
   ui.prompt_text({ prompt = "質問" }, function(query)
-    ollama.generate(query, function(err, text)
-
+    ollama.generate(query, function(text)
       ui.show_text(text, "質問の回答")
     end)
 
