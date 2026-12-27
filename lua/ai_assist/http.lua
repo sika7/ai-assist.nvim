@@ -8,7 +8,7 @@ local function get_curl()
   return curl, nil
 end
 
-function M.post_json(url, payload, timeout, callback)
+function M.post_json(url, payload, timeout, callback, err_call)
   local curl, err_msg = get_curl()
   if not curl then
     callback(err_msg, nil)
@@ -24,10 +24,16 @@ function M.post_json(url, payload, timeout, callback)
     callback = function(res)
       vim.schedule(function()
         if not res then
-          callback("レスポンスが空です", nil)
+          err_call("レスポンスが空です")
           return
         end
         callback(nil, { status = res.status, body = res.body or "" })
+
+        if res.status < 200 or res.status >= 300 then
+          err_call(string.format("HTTP %d: %s", res.status, res.body))
+          return
+        end
+
       end)
     end,
   })

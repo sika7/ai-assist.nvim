@@ -31,12 +31,6 @@ function M.generate(message, callback)
       callback(err, nil)
       return
     end
-
-    if res.status < 200 or res.status >= 300 then
-      callback(string.format("HTTP %d: %s", res.status, res.body), nil)
-      return
-    end
-
     local ok, decoded = pcall(vim.json.decode, res.body)
     if not ok or type(decoded) ~= "table" then
       callback("JSON解釈に失敗しました", nil)
@@ -55,6 +49,8 @@ function M.generate(message, callback)
     end
 
     callback(nil, content)
+  end,
+  function (err)
   end)
 end
 
