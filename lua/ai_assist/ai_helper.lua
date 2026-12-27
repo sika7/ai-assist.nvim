@@ -136,7 +136,6 @@ function M.setup(opts)
     group = group,
     callback = function(ev)
       local map_opts = { buffer = ev.buf, silent = true }
-      vim.keymap.set("n", opts.translate_key or "<leader>ar", M.translate_fn_name, map_opts)
       vim.keymap.set("n", opts.generate_key or "<leader>ag", M.generate_fn, map_opts)
     end,
   })

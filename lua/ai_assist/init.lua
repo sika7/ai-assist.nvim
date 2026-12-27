@@ -31,4 +31,8 @@ end
 
 -- testと表示する
 
+function M.translate_fn_name()
+  helper.translate_fn_name()
+end
+
 return M

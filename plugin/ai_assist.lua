@@ -13,5 +13,10 @@ vim.api.nvim_create_user_command("AiQuestion", function()
   Ai.question()
 end, { desc = "AIに単発で質問する" })
 
+vim.api.nvim_create_user_command("AiTranslateFnName", function()
+  Ai.translate_fn_name()
+end, { desc = "AIに単発で質問する" })
+
+
 Ai.setup({})
 
