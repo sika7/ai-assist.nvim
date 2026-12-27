@@ -8,7 +8,7 @@ M.config = {}
 
 function M.setup(opts)
   M.config = vim.tbl_deep_extend("force", M.config, opts or {})
-  helper.setup({})
+  helper.setup()
 end
 
 function M.run()
@@ -33,6 +33,10 @@ end
 
 function M.translate_fn_name()
   helper.translate_fn_name()
+end
+
+function M.generate_fn()
+  helper.generate_fn()
 end
 
 return M

@@ -17,6 +17,9 @@ vim.api.nvim_create_user_command("AiTranslateFnName", function()
   Ai.translate_fn_name()
 end, { desc = "日本語を英語に翻訳する" })
 
+vim.api.nvim_create_user_command("AiGenerateFn", function()
+  Ai.generate_fn()
+end, { desc = "日本語の指示文から関数を生成する" })
 
 Ai.setup({})
 

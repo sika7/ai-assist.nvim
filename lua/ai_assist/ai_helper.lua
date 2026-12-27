@@ -129,16 +129,7 @@ function M.generate_fn()
   end)
 end
 
-function M.setup(opts)
-  opts = opts or {}
-  local group = vim.api.nvim_create_augroup("AiHelper", { clear = true })
-  vim.api.nvim_create_autocmd("FileType", {
-    group = group,
-    callback = function(ev)
-      local map_opts = { buffer = ev.buf, silent = true }
-      vim.keymap.set("n", opts.generate_key or "<leader>ag", M.generate_fn, map_opts)
-    end,
-  })
+function M.setup()
 end
 
 return M
