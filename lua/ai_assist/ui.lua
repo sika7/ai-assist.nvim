@@ -25,14 +25,16 @@ function M.prompt_text(opts, on_submit)
   }, function(input)
     -- Esc や Ctrl-C でキャンセルされると input は nil
     if not input then
-      on_submit(nil)
       return
     end
 
     -- 空文字も「未入力（nil）」として扱う
     local trimmed = vim.trim(input)
     if trimmed == "" then
-      on_submit(nil)
+      return
+    end
+
+    if not trimmed then
       return
     end
 

@@ -11,10 +11,6 @@ end
 
 function M.run()
   ui.prompt_text({ prompt = "テスト" }, function(query)
-    if not query then
-      return
-    end
-
     ollama.generate(query, function(err, text)
       if err then
         -- ui.show_text(err, "Ollama Error")
