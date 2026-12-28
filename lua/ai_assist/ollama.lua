@@ -45,13 +45,7 @@ local function api_request(message, callback)
     prompt = message,
   }, 60000, function(res)
     local decoded = json_decode(res.body)
-    local content = extract_content(decoded)
-    if not content then
-      error_notify("本文が取得できませんでした: " .. vim.inspect(decoded))
-      return
-    end
-
-    callback(content)
+    callback(decoded)
   end,
   function (err)
     error_notify(err)
@@ -59,12 +53,21 @@ local function api_request(message, callback)
 end
 
 function M.init()
-  -- からのリクエストを投げアイドル状態にする
-  api_request("こんにちは!", function () end)
+  -- 空のリクエストを投げアイドル状態にする
+  api_request("", function () end)
 end
 
 function M.generate(message, callback)
-  api_request(message, callback)
+  api_request(message, function (decoded)
+
+    local content = extract_content(decoded)
+    if not content then
+      error_notify("本文が取得できませんでした: " .. vim.inspect(decoded))
+      return
+    end
+
+    callback(content)
+  end)
 end
 
 return M
