@@ -11,7 +11,7 @@ end
 function M.post_json(url, payload, timeout, callback, err_call)
   local curl, err_msg = get_curl()
   if not curl then
-    callback(err_msg, nil)
+    err_call(err_msg)
     return
   end
 
