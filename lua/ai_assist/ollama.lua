@@ -18,6 +18,21 @@ local function extract_content(decoded)
   return nil
 end
 
+local function json_decode(data)
+  local ok, decoded = pcall(vim.json.decode, data)
+  if not ok or type(decoded) ~= "table" then
+    error_notify("JSON解釈に失敗しました")
+    return
+  end
+
+  if decoded.error then
+    error_notify("Ollama error: " .. tostring(decoded.error))
+    return
+  end
+
+  return decoded
+end
+
 local function error_notify(err)
   vim.notify("Ollamaエラー: " .. err, vim.log.levels.ERROR)
 end
@@ -29,17 +44,7 @@ local function api_request(message, callback)
     keep_alive = "10m",
     prompt = message,
   }, 60000, function(res)
-    local ok, decoded = pcall(vim.json.decode, res.body)
-    if not ok or type(decoded) ~= "table" then
-      error_notify("JSON解釈に失敗しました")
-      return
-    end
-
-    if decoded.error then
-      error_notify("Ollama error: " .. tostring(decoded.error))
-      return
-    end
-
+    local decoded = json_decode(res.body)
     local content = extract_content(decoded)
     if not content then
       error_notify("本文が取得できませんでした: " .. vim.inspect(decoded))
