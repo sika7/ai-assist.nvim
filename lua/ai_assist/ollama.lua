@@ -18,6 +18,10 @@ local function extract_content(decoded)
   return nil
 end
 
+local function error_notify(err)
+  vim.notify("Ollamaエラー: " .. err, vim.log.levels.ERROR)
+end
+
 local function json_decode(data)
   local ok, decoded = pcall(vim.json.decode, data)
   if not ok or type(decoded) ~= "table" then
@@ -31,10 +35,6 @@ local function json_decode(data)
   end
 
   return decoded
-end
-
-local function error_notify(err)
-  vim.notify("Ollamaエラー: " .. err, vim.log.levels.ERROR)
 end
 
 local function api_request(message, callback)
